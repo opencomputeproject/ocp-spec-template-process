@@ -364,9 +364,10 @@ Additional Notes:
 - Additional revisions between the designated milestones are allowed but generally discouraged  
 - Versioning only increments; it never decrements  
 - Versioning uses only non-negative integers  
+- "Implementable" means implementable by a party with access to all declared dependencies, including restricted-access dependencies.
 - Regarding "complete and implementable", it is acceptable for a version to include elements intended for future definition, provided these elements do not hinder the implementation of the features and functionality defined within the current version  
 - Any numbering statement in the specification name is part of the name, not the version (e.g. Recliner V1 v1.0.0, Recliner V2 v1.2.0)
-- Authors are free to append "DRAFT", "Release Candidate", "RC #", or other indications of status in working versions.  The final version shall remove this language.
+- Authors are free to append "DRAFT", "Release Candidate", "RC #", or other indications of status in working versions.  The final version shall remove this language.  
 - In exceptional cases where a contribution cannot meet the versioning requirements, the contributor shall document the remaining definition work and its timeline in the contribution and obtain a waiver from OCP Foundation staff.
 
 **To be done**: Establish Errata process/guidelines
@@ -426,6 +427,8 @@ unless A and B are always verified together.
 ## References
 **References should be to published documents. Authors shall not have normative references to documents that have not yet been published.**  
 
+A published document is one formally released by its owner with a stable title and version. Access may be public, paid, by registration, or under license or NDA. Documents that are not public are governed by Restricted-Access Dependencies. 
+
 For multiple related OCP specifications being developed simultaneously, cross-referencing is permitted provided that all referenced specifications have initiated the submission process to the Contribution Hub and will be submitted <u>for approval</u> no greater than three months apart.  
  
 It is strongly preferred that specifications not reference documents stored on an OCP Google Drive, as those documents may be transient. Instead, the preferred approach is to release the document as an associated contribution and use the Google Drive–hosted version only for work-in-progress material. Another preferred option is to place the associated documentation in an OCP GitHub repository and reference that repository from the specification.  
@@ -460,7 +463,26 @@ Ensure all legal and usage requirements are met (e.g., copyright notices, requir
 **Reproduction**  
 - Copyrighted material may be reproduced if all necessary permissions have been obtained. To avoid unnecessary delays, please submit documentation of these permissions with your contribution.
 
+## Restricted-Access Dependencies
+A restricted-access dependency is a document or repository that an implementation must follow in order to conform and that is not publicly available (access by license or NDA).
+1. Allowed only when unavoidable.  Restricted-access dependencies shall be limited to silicon- or IP-specific information the contributor is not able to publish (for example
+pin-level electrical data, register detail, firmware internals). Board-level and system-level design choices the contributor controls shall not be placed in restricted-access documents.
+2. Requirement boundary. The specification shall state every requirement visible to an implementer of the contributed design, including interfaces, functions, performance,
+mechanical interfaces, power and thermal budgets, and boundary timing. A restricted-access document may supply only vendor-internal implementation detail.
+3. Declaration. Each restricted-access dependency shall be listed in Supporting Documents and Repositories with title, owner, version, access class and the owner's access
+page, and shall be cited at each point of use.
+4. Disclosure. Restricted-access dependencies shall be named in the Scope and in the Openness tenet with the rationale and any plan to make them available, before the first
+reference (consistent with Vendor Information).
+5. Scope claims. The specification shall not claim content (for example design guidance or validation evidence) that is held in restricted-access documents.
+6. No reproduction. Restricted-access content shall not be reproduced or summarized beyond what its owner has released publicly.
+7. Non-contributed collateral. Collateral that is not contributed shall not be identified by an OCP contribution type name (e.g., Design Package) and shall not be listed or
+described in the body or appendices beyond its dependency entry.
+8. Conformance. A requirement whose value or criterion is held in a restricted-access document shall cite it in the requirement text. Conformance to such requirements can be
+verified only by parties with access.
+9. Review limit. OCP Foundation staff review confirms that requirements are stated and dependencies are declared. Staff do not review restricted-access content.
+
 ## Company-Specific Procedures and Requirements
+This section applies to procedures, approvals, approved vendor, component or material lists, labels, classifications and certification programs. Technical documentation that an implementation depends on is governed by Restricted-Access Dependencies.
 
 Specifications shall not include procedures, requirements, approvals, labels, lists, classifications, or compliance criteria that are specific to any company. Specifications shall not require conformance to company-controlled documents, internal approval processes, proprietary qualification lists, company-specific material lists, supplier designations, or brand-specific labels as a condition of compliance.
 
@@ -506,6 +528,9 @@ Examples of neutral references:
 - [component] meeting the specified requirements are listed below:  
 - Acceptable [components] include, but are not limited to, the following:
 
+The same disclosure applies when the specification depends on a document that is not publicly available. Such disclosure shall be made in the Scope and Openness sections and shall precede the first reference.
+
+
 ### Bill of Materials - Vendor Neutrality and Equivalent Components
 The following provides suggested language for BOMs:   
 This bill of materials represents one instantiation of the design. Manufacturer names, trade names, and part numbers identify components used in the contributed reference implementation and are provided for informational and traceability purposes only. Their inclusion does not constitute a requirement, recommendation, endorsement, preferred-source designation, or restriction to a particular vendor. Components from alternate vendors, or other functionally equivalent components, may be used provided they satisfy all applicable functional, performance, interface, interoperability, environmental, safety, reliability, regulatory, and verification requirements defined by this specification. The implementer is responsible for demonstrating conformance of any alternate component under the specified operating conditions and acceptance criteria.
@@ -516,7 +541,9 @@ Specifications shall convey requirements through normative language and summariz
 
 ## Conformance
 
-Every specification shall include a conformance section that summarizes all normative requirements defined in the body of the specification. The conformance section exists so that implementers, reviewers, test labs, and OCP Marketplace reviewers can determine conformance without re-reading the full document. It is a summary and index of the requirements. It is not a second source of them.
+Every specification shall include a conformance section that summarizes all normative requirements defined in the body of the specification. The conformance section exists so that implementers, reviewers, test labs, and OCP Marketplace reviewers can determine conformance without re-reading the full document. It is a summary and index of the requirements. It is not a second source of them.  
+
+A requirement whose value or criterion is held in a restricted-access document shall cite that document in the requirement text. Conformance to such requirements can be verified only by parties with access.
 
 ### Requirement Identifiers
 
@@ -770,7 +797,8 @@ Compilation of the more significant additions/changes since last entry
 - added suggested BOM wording
 - moved "compliance" to "conformance" to distinguish and separate from any future marketplace need. we generally use compliance and conformance interchangeably but separating here for clarity. "A specification defines requirements, and a product **conforms** to the specification."  "An authority or program mandates **conformance** (or other rules), and a product or organization **complies** with that mandate."
 
-**2026/11/xx**
+**2026/12/xx**
 - added URL reference information
 - added guidance on next-level spec content
 - Aligned on upper case "V" for Version based on feedback. added Version & revision convention as well as waiver.
+- refined definition of vendor neutrality versus proprietary, added Restricted-Access Dependencies section
